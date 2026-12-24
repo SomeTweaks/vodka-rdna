@@ -16,7 +16,7 @@ V 9.0.0 RC4 There
 - Not tested on any other card. RX 6000 and RX 9000 cards may need more work.
 - The very first start, while pipelines were still being made as the world appeared, once ended with the driver resetting the card (`0x887A0006`). Starts after that ran clean. If it happens to you, start it again.
 - The release has VODKA's launcher (`vodka-launcher.exe`), set to update only from this fork's releases, and `play.ps1` for starting from the command line: see [Quick start](#quick-start).
-- Based on VODKA v0.6.1.
+- Based on VODKA v9.0.0.
 
 ## Quick start
 
