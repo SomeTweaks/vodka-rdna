@@ -41,3 +41,7 @@ node_modules/
 target/
 *.exe
 *.pdb
+
+target/
+*.exe
+*.pdb
