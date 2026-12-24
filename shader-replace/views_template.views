@@ -1,0 +1,31 @@
+// Structure Views Declaration Template
+// File naming: <hash>.<stage>.views
+// Place beside the corresponding .dxil file
+//
+// Format: one view per line: <k> <root_parameter> <dword> [positions]
+//   k: view index (0 to RTAS_VIEWS-1, typically 0-3)
+//   root_parameter: root signature parameter index (slot)
+//   dword: dword offset in the descriptor table (multiple of 8)
+//   positions: optional keyword to also bind instance array, position pool, and counters
+//
+// Lines starting with # are comments.
+// A line with just "heap" indicates the replacement picks structures from the view heap.
+
+# Example for a shader that traces one TLAS:
+# View 0: TLAS at root parameter 2, dword 0 (first descriptor in table)
+0 2 0
+
+# Example with positions (needs instance array, pool, counters):
+# 1 2 8 positions
+
+# Example for heap-based structure picking:
+# heap
+
+# ============================================================
+# ACTUAL USAGE:
+# 1. Run with LARP_SHADER_SAVE to dump original shader
+# 2. Check the translation log for "structure_views = " line
+# 3. Copy the declared views here with matching k/slot/dword
+# 4. If the replacement does its own ray queries, add "positions"
+# 5. If it uses heap indices, add "heap" line
+# ============================================================

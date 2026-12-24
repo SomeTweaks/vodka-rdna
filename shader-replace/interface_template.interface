@@ -1,0 +1,32 @@
+// Interface Declaration Template (for shaders that DON'T translate)
+// File naming: <hash>.<stage>.interface
+// Place beside the corresponding .dxil file
+//
+// This is needed when the original shader fails to translate but you still
+// want to provide a replacement. The interface describes the binding layout
+// from the console's root signature, plus any additions from this file.
+//
+// Format (one per line, # for comments):
+//   user <index> group-base          - user-data dword <index> is the thread group base
+//   strides                          - bind the stride table (t<SLOT_STRIDES> space1)
+//   sampler <n> <w0> <w1> <w2> <w3> [compare] - immediate sampler s<n> space0
+//                                     w0-w3 are 4 hex words of the sampler state
+//                                     add "compare" for comparison sampler
+//
+// The rest of the interface is derived from the console layout (PSV0).
+// See shader_replace.rs::without_translation for details.
+
+# Example:
+# user 4 group-base
+# strides
+# sampler 0 0x00000000 0x00000000 0x00000000 0x00000000
+# sampler 1 0xFFFFFFFF 0x00000000 0x00000000 0x00000000 compare
+
+# ============================================================
+# ACTUAL USAGE:
+# 1. Run with LARP_SHADER_SAVE to dump original shader container
+# 2. Check logs for "shader: does not translate" with the hash
+# 3. The layer will log the console layout parameters
+# 4. Fill this file based on the logged layout + any immediate samplers
+# 5. Place .interface + .dxil + optional .views in shader-replace folder
+# ============================================================
